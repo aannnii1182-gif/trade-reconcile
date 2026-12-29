@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trade Reconcile | Operations</title>
+<link rel="stylesheet" href="/style.css"></head><body>
+<header><strong>Trade<span> Reconcile</span></strong><small>POST-TRADE OPERATIONS</small></header><main>
+<h1>Reconciliation workspace · V2 Java</h1><p>Compare two FX trade ledgers, identify breaks and export an exception report.</p>
+<div class="notice">Educational simulation • Use synthetic data only. No customer or bank data. Raw CSV files are not retained. Reconciliation results and case notes are stored in a local database.</div>
+<section class="panel"><h2>1. Select transaction data</h2><div class="inputs">
+<div class="slot"><label for="internal">Internal ledger</label><input type="file" id="internal" accept=".csv,text/csv"><small id="iname">No file selected</small></div>
+<div class="slot"><label for="external">External confirmation ledger</label><input type="file" id="external" accept=".csv,text/csv"><small id="ename">No file selected</small></div></div>
+<div class="buttons"><button class="secondary" id="sample">Load sample data</button><button id="run" disabled>Run reconciliation</button><button class="secondary" id="download" disabled>Export exceptions CSV</button></div>
+<div class="status" id="message" role="status">Load sample data or select both CSV files to begin.</div></section>
+
+<section class="panel">
+<h2>Batch history and exception review</h2>
+<div class="buttons">
+<select id="history" aria-label="Previous batches"></select>
+<button class="secondary" id="loadBatch">Load previous batch</button>
+<button class="secondary" id="audit">View audit log</button>
+</div>
+<p id="batchInfo" class="muted">No active batch.</p>
+<pre id="auditLog" hidden></pre>
+</section>
+<section class="metrics"><div class="metric"><small>Unique trade IDs</small><strong id="total">—</strong></div><div class="metric"><small>Matched</small><strong class="good" id="matched">—</strong></div><div class="metric"><small>Exceptions</small><strong class="bad" id="exceptions">—</strong></div><div class="metric"><small>Match rate</small><strong id="rate">—</strong><div class="progress"><i id="bar" style="width:0"></i></div></div></section>
+<section class="panel"><div class="controls"><h2>2. Reconciliation results</h2><div><select id="filter" aria-label="Filter status"><option value="ALL">All statuses</option><option value="EXCEPTIONS">Exceptions only</option><option>MATCHED</option><option>MISMATCH</option><option>MISSING_INTERNAL</option><option>MISSING_EXTERNAL</option><option>DUPLICATE</option></select> <input type="search" id="search" placeholder="Search trade ID" aria-label="Search trade ID"></div></div>
+<div class="legend" id="legend"></div><div class="scroll"><table><thead><tr><th>Trade ID</th><th>Status</th><th>Internal amount</th><th>External amount</th><th>Exception details</th><th>Case workflow</th></tr></thead><tbody id="rows"></tbody></table></div><p class="empty" id="empty">No results yet.</p></section>
+<p class="muted">Rule-based matching by trade ID, then exact comparison of pair, side, amount, rate and settlement date. Duplicate IDs are flagged for manual review instead of being automatically matched. Match rate uses distinct IDs. No actual settlement or ledger write-back.</p>
+</main><script src="/app.js"></script></body></html>

@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local reconciliation databases
+*.mv.db
+*.trace.db
